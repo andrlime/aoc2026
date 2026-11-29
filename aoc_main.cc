@@ -24,6 +24,4 @@ int main(int argc, char** argv) try {
     return 0;
 } catch (std::runtime_error& e) {
     std::println("aoc: {}", e.what());
-} catch (...) {
-    std::println("aoc: uncaught exception");
-}
+} catch (...) { std::println("aoc: uncaught exception"); }

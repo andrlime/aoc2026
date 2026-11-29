@@ -37,10 +37,8 @@ public:
     template <ValidSolution... Ts> static Runnable
     get(SolutionList<Ts...>, std::string_view id) {
         Runnable result;
-        ((result =
-              result ? std::move(result)
-                     : (id == Ts::SOLUTION_ID ? make_runnable<Ts>() : nullptr)),
-         ...);
+        (void)((id == Ts::SOLUTION_ID && (result = make_runnable<Ts>(), true))
+               || ...);
         return result;
     }
 
