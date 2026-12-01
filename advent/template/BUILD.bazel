@@ -1,0 +1,9 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "dayN",
+    hdrs = ["DayNPart1.hpp", "DayNPart2.hpp"],
+    include_prefix = "advent/dayN",
+    deps = ["//advent"],
+    visibility = ["//:__pkg__"],
+)

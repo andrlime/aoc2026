@@ -31,7 +31,7 @@ Loadable::Token
 Loadable::load(const std::filesystem::path& data_folder, InputType input) {
     std::filesystem::path path = data_folder / path_of_input_type(input);
     if (!std::filesystem::exists(path)) {
-        throw std::runtime_error(std::format("loadable: {}", path.string()));
+        throw std::runtime_error(std::format("loadable: path does not exist {}", path.string()));
     }
 
     std::string contents = june::FileReader::read(path.string());

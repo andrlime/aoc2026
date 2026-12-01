@@ -12,6 +12,7 @@ namespace advent {
 struct ExampleSolution : public Loadable, public Solvable {
     static constexpr std::string_view SOLUTION_NAME = "Example Solution";
     static constexpr std::string_view SOLUTION_ID = "example";
+    static constexpr std::string_view INPUT_DIRECTORY = "example";
 
     std::string input;
 

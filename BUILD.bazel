@@ -3,5 +3,5 @@ load("@rules_cc//cc:defs.bzl", "cc_binary")
 cc_binary(
     name = "aoc",
     srcs = ["aoc_main.cc"],
-    deps = ["//advent", "//advent/sample"],
+    deps = ["//advent", "//advent/sample", "//advent/day1"],
 )
