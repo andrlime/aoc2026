@@ -5,16 +5,13 @@
 #include <filesystem>
 #include <string>
 
+#include <junelib/MemoryUtil.hpp>
+
 namespace advent {
 
 class Loadable {
 public:
-    class Token {
-    public:
-        Token(const Token&) = default;
-        Token& operator=(const Token&) = default;
-
-    private:
+    class Token : june::Noncopyable {
         friend class Loadable;
         Token() = default;
     };

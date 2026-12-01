@@ -1,6 +1,7 @@
 #pragma once
 
 #include <chrono>
+#include <string>
 
 namespace june {
 
@@ -15,6 +16,8 @@ public:
     double to_min() const noexcept;
     double to_hours() const noexcept;
     double to_days() const noexcept;
+
+    std::string to_string() const;
 
     Timedelta operator+(const Timedelta& other) const noexcept;
     Timedelta operator-(const Timedelta& other) const noexcept;

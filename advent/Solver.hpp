@@ -56,29 +56,24 @@ private:
 
     template <ValidSolution T> void
     run(std::unique_ptr<T> soln, InputType input) {
-        Loadable::Token token = soln->load(
-            std::filesystem::path(INPUTS_FOLDER_NAME) / T::INPUT_DIRECTORY,
-            input
-        );
-        const auto [result, duration] =
-            june::ChronoTimer::time_function([&soln, token] {
-                return soln->solve(token);
+        auto [token, parse_duration] =
+            june::ChronoTimer::time_function([&soln, input] {
+                return soln->load(
+                    std::filesystem::path(INPUTS_FOLDER_NAME)
+                        / T::INPUT_DIRECTORY,
+                    input
+                );
+            });
+
+        const auto [result, run_duration] =
+            june::ChronoTimer::time_function([&soln, &token] {
+                return soln->solve(std::move(token));
             });
 
         std::println("{}", T::SOLUTION_NAME);
         std::println("Solution: {}", result);
-
-        if (duration.to_ms() < 1.0) {
-            std::println(
-                "Time: {} ms ({} μs)", duration.to_ms(), duration.to_us()
-            );
-        }
-        else if (duration.to_s() < 1.0) {
-            std::println("Time: {} ms", duration.to_ms());
-        }
-        else {
-            std::println("Time: {} s", duration.to_s());
-        }
+        std::println("Parsetime: {}", parse_duration.to_string());
+        std::println("Runtime: {}", run_duration.to_string());
     }
 };
 
