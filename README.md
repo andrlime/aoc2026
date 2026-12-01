@@ -3,8 +3,8 @@
 Done in C++23 using Bazel.
 
 Checklist:
-- [ ] Day 1 A
-- [ ] Day 1 B
+- [x] Day 1 A
+- [x] Day 1 B
 - [ ] Day 2 A
 - [ ] Day 2 B
 - [ ] Day 3 A
