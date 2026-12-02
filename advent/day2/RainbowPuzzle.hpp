@@ -43,9 +43,9 @@ class RainbowPuzzle {
             throw std::runtime_error(std::format("invalid color {}", c));
         }
 
-        static uint32_t difference(Color c1, Color c2) {
+        friend uint32_t operator-(const Color& lhs, const Color& rhs) {
             int32_t difference =
-                std::to_underlying(c2.v) - std::to_underlying(c1.v);
+                std::to_underlying(lhs.v) - std::to_underlying(rhs.v);
             if (difference <= 0) {
                 difference += COLOR_COUNT;
             }
@@ -90,7 +90,7 @@ public:
     uint32_t get_simple_distance() const {
         uint32_t total = 0;
         for (size_t i = 1; i < waypoints.size(); ++i) {
-            total += Color::difference(waypoints[i - 1], waypoints[i]);
+            total += waypoints[i] - waypoints[i - 1];
         }
         return total;
     }
@@ -101,8 +101,8 @@ public:
         Color current = Color(Color::STARTING_COLOR);
         do {
             if (counter.at(index) > 0) {
-                Color this_color = Color(static_cast<Color::Value>(index));
-                total += Color::difference(current, this_color);
+                const Color this_color = Color(static_cast<Color::Value>(index));
+                total += this_color - current;
                 total += (counter.at(index) - 1) * Color::COLOR_COUNT;
                 current = this_color;
             }

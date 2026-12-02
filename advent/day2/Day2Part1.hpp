@@ -28,7 +28,7 @@ struct Day2Part1 : public Loadable, public Solvable {
         return std::ranges::fold_left(
             puzzles, "", [](std::string acc, RainbowPuzzle current) {
                 return std::format(
-                    "{}{}, ", acc, current.get_simple_distance()
+                    "{}{} ", acc, current.get_simple_distance()
                 );
             }
         );
