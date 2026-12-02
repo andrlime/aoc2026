@@ -66,26 +66,8 @@ class RainbowPuzzle {
         }
     };
 
-    struct ColorCounter {
-        std::array<int32_t, Color::COLOR_COUNT> counts{};
-        uint32_t size = 0;
-
-        void add_color(Color color) {
-            ++counts[std::to_underlying(color.v)];
-            ++size;
-        }
-
-        void remove_color(Color color) {
-            if (!counts[std::to_underlying(color.v)]) {
-                throw std::runtime_error("out of colors to remove");
-            }
-            --counts[std::to_underlying(color.v)];
-            --size;
-        }
-    };
-
     std::deque<Color> waypoints;
-    ColorCounter counter;
+    std::array<int32_t, Color::COLOR_COUNT> counter{};
 
 public:
     explicit RainbowPuzzle(std::deque<Color> colors) :
@@ -93,9 +75,9 @@ public:
         waypoints.push_front(Color(Color::STARTING_COLOR));
 
         std::ranges::for_each(waypoints, [this](Color w) {
-            counter.add_color(w);
+            ++counter[std::to_underlying(w.v)];
         });
-        counter.remove_color(Color(Color::STARTING_COLOR));
+        --counter[std::to_underlying(Color::STARTING_COLOR)];
     }
 
     static RainbowPuzzle of_line(const std::string& line) {
@@ -114,15 +96,15 @@ public:
     }
 
     uint32_t get_maximal_distance() const {
-        using ColorPair = std::pair<Color, size_t>;
-        std::vector<ColorPair> colors;
         int index = 0;
+        uint32_t total = 0;
+        Color current = Color(Color::STARTING_COLOR);
         do {
-            if (counter.counts.at(index) > 0) {
-                colors.push_back(
-                    {Color(static_cast<Color::Value>(index)),
-                     counter.counts.at(index)}
-                );
+            if (counter.at(index) > 0) {
+                Color this_color = Color(static_cast<Color::Value>(index));
+                total += Color::difference(current, this_color);
+                total += (counter.at(index) - 1) * Color::COLOR_COUNT;
+                current = this_color;
             }
 
             --index;
@@ -130,15 +112,6 @@ public:
                 index += Color::COLOR_COUNT;
             }
         } while (index != 0);
-
-        uint32_t total = 0;
-        Color current = Color(Color::STARTING_COLOR);
-        for (auto [color, size] : colors) {
-            uint32_t difference = Color::difference(current, color);
-            total += difference;
-            total += (size - 1) * Color::COLOR_COUNT;
-            current = color;
-        }
         return total;
     }
 };
