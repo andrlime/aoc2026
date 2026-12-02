@@ -82,19 +82,6 @@ class RainbowPuzzle {
             --counts[std::to_underlying(color.v)];
             --size;
         }
-
-        Color take_next(Color current) {
-            int32_t current_index = std::to_underlying(current.v);
-            while (counts.at(current_index) == 0) {
-                --current_index;
-                if (current_index < 0) {
-                    current_index += Color::COLOR_COUNT;
-                }
-            }
-            --size;
-            --counts.at(current_index);
-            return Color(static_cast<Color::Value>(current_index));
-        }
     };
 
     std::deque<Color> waypoints;
@@ -118,7 +105,7 @@ public:
         );
     }
 
-    uint32_t get_simple_distance() {
+    uint32_t get_simple_distance() const {
         uint32_t total = 0;
         for (size_t i = 1; i < waypoints.size(); ++i) {
             total += Color::difference(waypoints[i - 1], waypoints[i]);
@@ -126,22 +113,31 @@ public:
         return total;
     }
 
-    uint32_t get_maximal_distance() {
-        static constexpr uint32_t MAX_STEPS = 1 << 11;
-        uint32_t steps = 0;
+    uint32_t get_maximal_distance() const {
+        using ColorPair = std::pair<Color, size_t>;
+        std::vector<ColorPair> colors;
+        int index = 0;
+        do {
+            if (counter.counts.at(index) > 0) {
+                colors.push_back(
+                    {Color(static_cast<Color::Value>(index)),
+                     counter.counts.at(index)}
+                );
+            }
+
+            --index;
+            if (index < 0) {
+                index += Color::COLOR_COUNT;
+            }
+        } while (index != 0);
 
         uint32_t total = 0;
         Color current = Color(Color::STARTING_COLOR);
-        while (counter.size > 0) {
-            ++steps;
-            if (steps > MAX_STEPS) {
-                throw std::runtime_error(
-                    "RainbowPuzzle: infinite loop detected"
-                );
-            }
-            Color next = counter.take_next(current);
-            total += Color::difference(current, next);
-            current = next;
+        for (auto [color, size] : colors) {
+            uint32_t difference = Color::difference(current, color);
+            total += difference;
+            total += (size - 1) * Color::COLOR_COUNT;
+            current = color;
         }
         return total;
     }
