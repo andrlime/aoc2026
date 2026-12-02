@@ -1,0 +1,13 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "day2",
+    hdrs = [
+        "Day2Part1.hpp",
+        "Day2Part2.hpp",
+        "RainbowPuzzle.hpp"
+    ],
+    include_prefix = "advent/day2",
+    deps = ["//advent"],
+    visibility = ["//:__pkg__"],
+)
