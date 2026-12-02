@@ -16,6 +16,11 @@ tasks:
     cmds:
       - task: build
       - task: just-run
+  
+  test:
+    desc: Run all unit tests
+    cmds:
+      - bazel test --build_tests_only --test_env=GTEST_COLOR=yes --test_output=all //...
 
   format:
     desc: Run clang-format

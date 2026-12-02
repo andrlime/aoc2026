@@ -1,0 +1,34 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+cc_library(
+    name = "test_util",
+    testonly = True,
+    hdrs = ["SolutionTestUtil.hpp"],
+    include_prefix = "tests",
+    deps = ["//advent"],
+)
+
+cc_test(
+    name = "day1_test",
+    size = "small",
+    srcs = ["day1_test.cc"],
+    data = ["//inputs"],
+    deps = [
+        "//advent/day1",
+        ":test_util",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_test(
+    name = "day2_test",
+    size = "small",
+    srcs = ["day2_test.cc"],
+    data = ["//inputs"],
+    deps = [
+        "//advent/day2",
+        "//junelib",
+        ":test_util",
+        "@googletest//:gtest_main",
+    ],
+)

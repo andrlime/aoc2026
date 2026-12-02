@@ -14,5 +14,5 @@ cc_library(
     ],
     include_prefix = "advent",
     deps = ["//junelib"],
-    visibility = ["//:__pkg__", "//advent:__subpackages__"],
+    visibility = ["//:__pkg__", "//advent:__subpackages__", "//tests:__pkg__"],
 )

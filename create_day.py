@@ -127,6 +127,23 @@ class BuildFile:
         return source[: match.start()] + updated + source[match.end() :]
 
 
+class TestsBuildFile:
+    """Adds a day's test target to tests/BUILD.bazel."""
+
+    def __init__(self, path: Path, templates: DayTemplates) -> None:
+        self.path = path
+        self.templates = templates
+
+    def register(self, day: Day) -> str:
+        """Return the new contents of the file without writing them."""
+        source = self.path.read_text()
+        if f'name = "{day.name}_test"' in source:
+            return source
+        return source.rstrip("\n") + "\n" + self.templates.render_test_target(
+            day.number
+        )
+
+
 class Scaffolder:
     INPUT_NAMES = ("small.txt", "large.txt")
 
@@ -135,6 +152,10 @@ class Scaffolder:
         self.templates = DayTemplates()
         self.main_source = MainSource(root / "aoc_main.cc")
         self.build_file = BuildFile(root / "BUILD.bazel")
+        self.tests_dir = root / "tests"
+        self.tests_build_file = TestsBuildFile(
+            self.tests_dir / "BUILD.bazel", self.templates
+        )
 
     def create(self, day: Day) -> list[Path]:
         """Create the day and return the written paths, relative to the root."""
@@ -158,6 +179,10 @@ class Scaffolder:
         }
         writes[self.main_source.path] = self.main_source.register(day)
         writes[self.build_file.path] = self.build_file.register(day)
+        writes[self.tests_dir / f"{day.name}_test.cc"] = (
+            self.templates.render_test_source(day.number)
+        )
+        writes[self.tests_build_file.path] = self.tests_build_file.register(day)
 
         # Never clobber puzzle inputs that have already been downloaded.
         for name in self.INPUT_NAMES:

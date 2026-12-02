@@ -1,3 +1,4 @@
+build --enable_platform_specific_config
 build --cxxopt=-std=c++23
 build --host_cxxopt=-std=c++23
 build --compilation_mode=opt
@@ -7,3 +8,4 @@ build --cxxopt=-DNDEBUG
 build --cxxopt=-funroll-loops
 build --cxxopt=-flto
 build --linkopt=-flto
+build:macos --macos_minimum_os=13.3

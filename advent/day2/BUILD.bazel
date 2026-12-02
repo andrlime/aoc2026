@@ -9,5 +9,5 @@ cc_library(
     ],
     include_prefix = "advent/day2",
     deps = ["//advent"],
-    visibility = ["//:__pkg__"],
+    visibility = ["//:__pkg__", "//tests:__pkg__"],
 )

@@ -101,7 +101,8 @@ public:
         Color current = Color(Color::STARTING_COLOR);
         do {
             if (counter.at(index) > 0) {
-                const Color this_color = Color(static_cast<Color::Value>(index));
+                const Color this_color =
+                    Color(static_cast<Color::Value>(index));
                 total += this_color - current;
                 total += (counter.at(index) - 1) * Color::COLOR_COUNT;
                 current = this_color;

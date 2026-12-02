@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <format>
 #include <string>
 #include <string_view>
@@ -7,6 +8,8 @@
 
 #include <advent/Loadable.hpp>
 #include <advent/Solvable.hpp>
+
+#include <junelib/StringUtil.hpp>
 
 namespace advent {
 
@@ -24,12 +27,14 @@ struct Day2Part2 : public Loadable, public Solvable {
     }
 
     std::string solve(Loadable::Token) const override {
-        return std::ranges::fold_left(
-            puzzles, "", [](std::string acc, RainbowPuzzle current) {
-                return std::format(
-                    "{}{} ", acc, current.get_maximal_distance()
-                );
-            }
+        return june::strings::strip(
+            std::ranges::fold_left(
+                puzzles, "", [](std::string acc, RainbowPuzzle current) {
+                    return std::format(
+                        "{}{} ", acc, current.get_maximal_distance()
+                    );
+                }
+            )
         );
     }
 };

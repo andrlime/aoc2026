@@ -12,7 +12,7 @@ cc_library(
     hdrs = ["Day${day}Part1.hpp", "Day${day}Part2.hpp"],
     include_prefix = "advent/day${day}",
     deps = ["//advent"],
-    visibility = ["//:__pkg__"],
+    visibility = ["//:__pkg__", "//tests:__pkg__"],
 )
 """)
 
@@ -43,6 +43,30 @@ struct Day${day}Part${part} : public Loadable, public Solvable {
 } // namespace advent
 """)
 
+    TEST_SOURCE = Template("""\
+#include <gtest/gtest.h>
+
+#include <advent/day${day}/Day${day}Part1.hpp>
+#include <advent/day${day}/Day${day}Part2.hpp>
+#include <tests/SolutionTestUtil.hpp>
+
+TEST(Day${day}, Placeholder) { ASSERT_EQ(3 + 3, 6); }
+""")
+
+    TEST_TARGET = Template("""
+cc_test(
+    name = "day${day}_test",
+    size = "small",
+    srcs = ["day${day}_test.cc"],
+    data = ["//inputs"],
+    deps = [
+        "//advent/day${day}",
+        ":test_util",
+        "@googletest//:gtest_main",
+    ],
+)
+""")
+
     PART_LETTERS = {1: "a", 2: "b"}
 
     def render(self, day: int) -> dict[str, str]:
@@ -53,3 +77,9 @@ struct Day${day}Part${part} : public Loadable, public Solvable {
                 day=day, part=part, letter=letter
             )
         return files
+
+    def render_test_source(self, day: int) -> str:
+        return self.TEST_SOURCE.substitute(day=day)
+
+    def render_test_target(self, day: int) -> str:
+        return self.TEST_TARGET.substitute(day=day)
