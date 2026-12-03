@@ -26,14 +26,11 @@ struct NumberCounter {
     n_product(uint32_t n, Comparator comp = {}) const {
         std::vector<SingleCount> pairs(counts.begin(), counts.end());
         std::ranges::partial_sort(
-            pairs.begin(), pairs.begin() + n, pairs.end(), comp,
-            &SingleCount::second
+            pairs.begin(), pairs.begin() + n, pairs.end(), comp, &SingleCount::second
         );
         return std::ranges::fold_left(
             pairs | std::views::take(n), 1,
-            [](uint32_t acc, SingleCount current) {
-                return acc * current.first;
-            }
+            [](uint32_t acc, SingleCount current) { return acc * current.first; }
         );
     }
 };

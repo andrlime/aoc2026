@@ -25,9 +25,8 @@ struct ChronoTimer {
         Result value = std::forward<F>(f)();
         auto end = std::chrono::high_resolution_clock::now();
 
-        Timedelta duration = Timedelta::of_ns(
-            std::chrono::duration_cast<std::chrono::nanoseconds>(end - start)
-        );
+        Timedelta duration =
+            Timedelta::of_ns(std::chrono::duration_cast<std::chrono::nanoseconds>(end - start));
         return TimingResult<Result>{std::move(value), duration};
     }
 };

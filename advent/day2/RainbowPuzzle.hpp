@@ -14,18 +14,9 @@ namespace advent {
 
 class RainbowPuzzle {
     struct Color {
-        enum class Value : uint8_t {
-            Red,
-            Orange,
-            Yellow,
-            Green,
-            Blue,
-            Violet,
-            ColorCount
-        };
+        enum class Value : uint8_t { Red, Orange, Yellow, Green, Blue, Violet, ColorCount };
 
-        static constexpr uint32_t COLOR_COUNT =
-            std::to_underlying(Value::ColorCount);
+        static constexpr uint32_t COLOR_COUNT = std::to_underlying(Value::ColorCount);
 
         static constexpr Value STARTING_COLOR = Value::Red;
 
@@ -44,8 +35,7 @@ class RainbowPuzzle {
         }
 
         friend uint32_t operator-(const Color& lhs, const Color& rhs) {
-            int32_t difference =
-                std::to_underlying(lhs.v) - std::to_underlying(rhs.v);
+            int32_t difference = std::to_underlying(lhs.v) - std::to_underlying(rhs.v);
             if (difference <= 0) {
                 difference += COLOR_COUNT;
             }
@@ -70,20 +60,16 @@ class RainbowPuzzle {
     std::array<int32_t, Color::COLOR_COUNT> counter{};
 
 public:
-    explicit RainbowPuzzle(std::deque<Color> colors) :
-        waypoints(std::move(colors)) {
+    explicit RainbowPuzzle(std::deque<Color> colors) : waypoints(std::move(colors)) {
         waypoints.push_front(Color(Color::STARTING_COLOR));
 
-        std::ranges::for_each(waypoints, [this](Color w) {
-            ++counter[std::to_underlying(w.v)];
-        });
+        std::ranges::for_each(waypoints, [this](Color w) { ++counter[std::to_underlying(w.v)]; });
         --counter[std::to_underlying(Color::STARTING_COLOR)];
     }
 
     static RainbowPuzzle of_line(const std::string& line) {
         return RainbowPuzzle(
-            line | std::views::transform(Color::of_char)
-            | std::ranges::to<std::deque>()
+            line | std::views::transform(Color::of_char) | std::ranges::to<std::deque>()
         );
     }
 
@@ -101,8 +87,7 @@ public:
         Color current = Color(Color::STARTING_COLOR);
         do {
             if (counter.at(index) > 0) {
-                const Color this_color =
-                    Color(static_cast<Color::Value>(index));
+                const Color this_color = Color(static_cast<Color::Value>(index));
                 total += this_color - current;
                 total += (counter.at(index) - 1) * Color::COLOR_COUNT;
                 current = this_color;

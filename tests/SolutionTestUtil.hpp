@@ -9,8 +9,7 @@ namespace tests {
 
 template <typename T> std::string run(advent::InputType input) {
     T solution;
-    auto token =
-        solution.load("inputs/" + std::string(T::INPUT_DIRECTORY), input);
+    auto token = solution.load("inputs/" + std::string(T::INPUT_DIRECTORY), input);
     return solution.solve(std::move(token));
 }
 

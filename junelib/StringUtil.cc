@@ -29,8 +29,8 @@ std::string strip(std::string string) {
 
 std::vector<std::string> remove_blank(std::span<const std::string> strings) {
     const auto predicate = std::not_fn(&std::string::empty);
-    using NonBlankView = std::ranges::filter_view<
-        std::span<const std::string>, decltype(predicate)>;
+    using NonBlankView =
+        std::ranges::filter_view<std::span<const std::string>, decltype(predicate)>;
 
     NonBlankView view(strings, predicate);
     return {view.begin(), view.end()};

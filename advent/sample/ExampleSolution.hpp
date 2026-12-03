@@ -16,9 +16,13 @@ struct ExampleSolution : public Loadable, public Solvable {
 
     std::string input;
 
-    void process(std::string input) override { this->input = std::move(input); }
+    void process(std::string input) override {
+        this->input = std::move(input);
+    }
 
-    std::string solve(Loadable::Token) const override { return input; }
+    std::string solve(Loadable::Token) const override {
+        return input;
+    }
 };
 
 } // namespace advent

@@ -19,9 +19,7 @@ std::string FileReader::read(const std::string& path) {
     struct stat st{};
     if (::fstat(file.fd(), &st) != 0) {
         const std::error_code err(errno, std::generic_category());
-        throw std::runtime_error(
-            "FileReader: fstat failed for '" + path + "': " + err.message()
-        );
+        throw std::runtime_error("FileReader: fstat failed for '" + path + "': " + err.message());
     }
 
     std::string contents(static_cast<size_t>(st.st_size), '\0');

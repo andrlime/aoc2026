@@ -8,5 +8,6 @@ cc_binary(
         "//advent/sample",
         "//advent/day1",
         "//advent/day2",
+        "//advent/day3",
     ],
 )
