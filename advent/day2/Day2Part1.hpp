@@ -19,24 +19,15 @@ struct Day2Part1 : public Loadable, public Solvable {
     static constexpr std::string_view SOLUTION_ID = "2a";
     static constexpr std::string_view INPUT_DIRECTORY = "day2";
 
-    std::vector<RainbowPuzzle> puzzles;
+    std::optional<RainbowPuzzle> puzzle;
 
     void process(std::string input) override {
         auto all_lines = june::strings::split(input, '\n');
-        puzzles = all_lines | std::views::transform(RainbowPuzzle::of_line)
-                  | std::ranges::to<std::vector>();
+        puzzle.emplace(RainbowPuzzle::of_line(all_lines[0]));
     }
 
     std::string solve(Loadable::Token) const override {
-        return june::strings::strip(
-            std::ranges::fold_left(
-                puzzles, "", [](std::string acc, RainbowPuzzle current) {
-                    return std::format(
-                        "{}{} ", acc, current.get_simple_distance()
-                    );
-                }
-            )
-        );
+        return std::to_string(puzzle->get_simple_distance());
     }
 };
 
