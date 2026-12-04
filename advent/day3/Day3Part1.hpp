@@ -1,8 +1,8 @@
 #pragma once
 
+#include <optional>
 #include <string>
 #include <string_view>
-#include <utility>
 
 #include <advent/day3/SquareCounter.hpp>
 #include <advent/Loadable.hpp>

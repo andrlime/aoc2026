@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Cli.hpp"
 #include "Loadable.hpp"
 #include "Solvable.hpp"
 

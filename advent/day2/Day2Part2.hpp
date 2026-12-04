@@ -1,10 +1,8 @@
 #pragma once
 
-#include <algorithm>
-#include <format>
+#include <optional>
 #include <string>
 #include <string_view>
-#include <utility>
 
 #include <advent/day2/RainbowPuzzle.hpp>
 #include <advent/Loadable.hpp>

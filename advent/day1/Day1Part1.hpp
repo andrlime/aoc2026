@@ -1,8 +1,9 @@
 #pragma once
 
+#include <cstdint>
+#include <functional>
 #include <string>
 #include <string_view>
-#include <utility>
 
 #include <advent/day1/NumberCounter.hpp>
 #include <advent/Loadable.hpp>

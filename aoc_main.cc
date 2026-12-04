@@ -1,3 +1,5 @@
+#include <print>
+#include <stdexcept>
 #include <string_view>
 
 #include <advent/day1/Day1Part1.hpp>
