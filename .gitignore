@@ -3,3 +3,4 @@ bazel-*
 __pycache__
 .venv/
 scratch/
+.ipynb_checkpoints/

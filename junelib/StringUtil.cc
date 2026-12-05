@@ -5,6 +5,7 @@
 #include <span>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace june::strings {
@@ -34,6 +35,17 @@ std::vector<std::string> remove_blank(std::span<const std::string> strings) {
 
     NonBlankView view(strings, predicate);
     return {view.begin(), view.end()};
+}
+
+std::string join(std::span<const std::string> strings, std::string_view separator) {
+    std::string result;
+    for (std::size_t i = 0; i < strings.size(); ++i) {
+        if (i > 0) {
+            result += separator;
+        }
+        result += strings[i];
+    }
+    return result;
 }
 
 } // namespace june::strings
