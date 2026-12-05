@@ -1,0 +1,9 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "day5",
+    hdrs = ["Day5Part1.hpp", "Day5Part2.hpp", "MicrowaveSolver.hpp", "Operation.hpp"],
+    include_prefix = "advent/day5",
+    deps = ["//advent"],
+    visibility = ["//:__pkg__", "//tests:__pkg__"],
+)
